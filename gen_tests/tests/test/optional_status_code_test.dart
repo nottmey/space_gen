@@ -64,12 +64,38 @@ void main() {
   });
 
   group('responses keep their status code', () {
-    test('an error response has its code', () async {
+    test('a JSON error preserves the typed body', () async {
       final exception = await thrownBy(
         apiRespondingWith(503, '{"reason":"down"}').getItem,
       );
       expect(exception.code, 503);
+      expect(exception.message, '{"reason":"down"}');
+      expect(exception.body, Problem(reason: 'down'));
     });
+
+    for (final (status, body) in [
+      (502, '<html>Bad Gateway</html>'),
+      (503, '<html>Service Unavailable</html>'),
+      (401, ''),
+      (400, '{'),
+      (400, 'null'),
+      (400, '[]'),
+      (400, '{}'),
+    ]) {
+      test(
+        'HTTP $status preserves the status and unparseable body "$body"',
+        () async {
+          final exception = await thrownBy(
+            apiRespondingWith(status, body).getItem,
+          );
+          expect(exception, isA<ApiException<Problem>>());
+          expect(exception.code, status);
+          expect(exception.message, body);
+          expect(exception.body, isNull);
+          expect(exception.innerException, isNull);
+        },
+      );
+    }
 
     test('a success response parses', () async {
       final item = await apiRespondingWith(200, '{"name":"a"}').getItem();

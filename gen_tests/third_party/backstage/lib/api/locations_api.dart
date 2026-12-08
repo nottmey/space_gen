@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+
 import 'package:backstage/api_client.dart';
 import 'package:backstage/api_exception.dart';
 import 'package:backstage/messages/analyze_location_request.dart';
@@ -33,10 +34,10 @@ class LocationsApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<Error>(
+      throw ApiException<Error>.withParsedBody(
         response.statusCode,
         response.body,
-        body: Error.fromJson(jsonDecode(response.body) as Map<String, dynamic>),
+        () => Error.fromJson(jsonDecode(response.body) as Map<String, dynamic>),
       );
     }
 
@@ -74,10 +75,10 @@ class LocationsApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<Error>(
+      throw ApiException<Error>.withParsedBody(
         response.statusCode,
         response.body,
-        body: Error.fromJson(jsonDecode(response.body) as Map<String, dynamic>),
+        () => Error.fromJson(jsonDecode(response.body) as Map<String, dynamic>),
       );
     }
 
@@ -105,10 +106,10 @@ class LocationsApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<Error>(
+      throw ApiException<Error>.withParsedBody(
         response.statusCode,
         response.body,
-        body: Error.fromJson(jsonDecode(response.body) as Map<String, dynamic>),
+        () => Error.fromJson(jsonDecode(response.body) as Map<String, dynamic>),
       );
     }
 
@@ -133,10 +134,10 @@ class LocationsApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<Error>(
+      throw ApiException<Error>.withParsedBody(
         response.statusCode,
         response.body,
-        body: Error.fromJson(jsonDecode(response.body) as Map<String, dynamic>),
+        () => Error.fromJson(jsonDecode(response.body) as Map<String, dynamic>),
       );
     }
 
@@ -165,10 +166,10 @@ class LocationsApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<Error>(
+      throw ApiException<Error>.withParsedBody(
         response.statusCode,
         response.body,
-        body: Error.fromJson(jsonDecode(response.body) as Map<String, dynamic>),
+        () => Error.fromJson(jsonDecode(response.body) as Map<String, dynamic>),
       );
     }
 
@@ -193,10 +194,10 @@ class LocationsApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<Error>(
+      throw ApiException<Error>.withParsedBody(
         response.statusCode,
         response.body,
-        body: Error.fromJson(jsonDecode(response.body) as Map<String, dynamic>),
+        () => Error.fromJson(jsonDecode(response.body) as Map<String, dynamic>),
       );
     }
   }
@@ -220,10 +221,10 @@ class LocationsApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<Error>(
+      throw ApiException<Error>.withParsedBody(
         response.statusCode,
         response.body,
-        body: Error.fromJson(jsonDecode(response.body) as Map<String, dynamic>),
+        () => Error.fromJson(jsonDecode(response.body) as Map<String, dynamic>),
       );
     }
 
@@ -251,10 +252,10 @@ class LocationsApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<Error>(
+      throw ApiException<Error>.withParsedBody(
         response.statusCode,
         response.body,
-        body: Error.fromJson(jsonDecode(response.body) as Map<String, dynamic>),
+        () => Error.fromJson(jsonDecode(response.body) as Map<String, dynamic>),
       );
     }
 

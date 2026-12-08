@@ -15,6 +15,22 @@ class ApiException<T> implements Exception {
     : innerException = null,
       stackTrace = null;
 
+  factory ApiException.withParsedBody(
+    int code,
+    String responseBody,
+    T Function() parseBody,
+  ) {
+    if (responseBody.isEmpty) return ApiException(code, responseBody);
+
+    final T? body;
+    try {
+      body = parseBody();
+    } on Object {
+      return ApiException(code, responseBody);
+    }
+    return ApiException(code, responseBody, body: body);
+  }
+
   const ApiException.unhandled(this.code)
     : message = 'Unhandled response',
       body = null,
@@ -31,8 +47,7 @@ class ApiException<T> implements Exception {
   final int code;
   final String? message;
 
-  /// The parsed error body, if the operation's `default:` response declared
-  /// a schema. Null otherwise.
+  /// The parsed error body, or null if absent, undeclared, or unparseable.
   final T? body;
   final Exception? innerException;
   final StackTrace? stackTrace;

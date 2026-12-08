@@ -17,12 +17,11 @@ class DefaultApi {
     final response = await client.invokeApi(method: Method.get, path: '/item');
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<Problem>(
+      throw ApiException<Problem>.withParsedBody(
         response.statusCode,
         response.body,
-        body: Problem.fromJson(
-          jsonDecode(response.body) as Map<String, dynamic>,
-        ),
+        () =>
+            Problem.fromJson(jsonDecode(response.body) as Map<String, dynamic>),
       );
     }
 

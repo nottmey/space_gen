@@ -6,6 +6,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
+
 import 'package:discord/api_client.dart';
 import 'package:discord/api_exception.dart';
 import 'package:discord/messages/activities_attachment_response.dart';
@@ -559,10 +560,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -592,10 +593,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -627,10 +628,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -664,10 +665,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -704,10 +705,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -753,10 +754,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -796,10 +797,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -839,10 +840,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -879,10 +880,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -923,10 +924,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -964,10 +965,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -999,10 +1000,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -1034,10 +1035,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -1071,10 +1072,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -1109,10 +1110,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -1147,10 +1148,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -1179,10 +1180,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -1245,10 +1246,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -1284,10 +1285,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -1328,10 +1329,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -1372,10 +1373,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -1409,10 +1410,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -1447,10 +1448,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -1493,10 +1494,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -1536,10 +1537,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -1582,10 +1583,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -1632,10 +1633,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -1679,10 +1680,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -1720,10 +1721,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -1767,10 +1768,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -1817,10 +1818,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -1852,10 +1853,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -1895,10 +1896,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -1932,10 +1933,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -1965,10 +1966,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -2002,10 +2003,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -2039,10 +2040,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -2074,10 +2075,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -2115,10 +2116,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -2164,10 +2165,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -2203,10 +2204,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -2240,10 +2241,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -2275,10 +2276,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -2310,10 +2311,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -2337,10 +2338,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -2364,10 +2365,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -2399,10 +2400,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -2428,10 +2429,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -2463,10 +2464,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -2498,10 +2499,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -2545,10 +2546,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -2593,10 +2594,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -2631,10 +2632,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -2669,10 +2670,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -2709,10 +2710,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -2738,10 +2739,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -2778,10 +2779,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -2808,10 +2809,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -2835,10 +2836,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -2872,10 +2873,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -2899,10 +2900,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -2937,10 +2938,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -2972,10 +2973,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -3009,10 +3010,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -3046,10 +3047,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -3075,10 +3076,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -3112,10 +3113,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -3147,10 +3148,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -3172,10 +3173,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -3203,10 +3204,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -3238,10 +3239,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -3265,10 +3266,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -3294,10 +3295,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -3337,10 +3338,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -3380,10 +3381,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -3449,10 +3450,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -3490,10 +3491,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -3533,10 +3534,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -3571,10 +3572,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -3598,10 +3599,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -3639,10 +3640,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -3672,10 +3673,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -3702,10 +3703,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -3740,10 +3741,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -3779,10 +3780,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -3816,10 +3817,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -3867,10 +3868,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -3902,10 +3903,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -3943,10 +3944,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -3978,10 +3979,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -4013,10 +4014,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -4042,10 +4043,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -4087,10 +4088,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -4124,10 +4125,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -4161,10 +4162,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -4190,10 +4191,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -4219,10 +4220,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -4259,10 +4260,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -4298,10 +4299,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -4335,10 +4336,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -4360,10 +4361,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -4399,10 +4400,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -4434,10 +4435,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -4469,10 +4470,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -4498,10 +4499,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -4533,10 +4534,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -4575,10 +4576,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -4602,10 +4603,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -4650,10 +4651,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -4689,10 +4690,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -4733,10 +4734,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -4770,10 +4771,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -4807,10 +4808,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -4844,10 +4845,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -4873,10 +4874,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -4912,10 +4913,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -4941,10 +4942,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -5049,10 +5050,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -5090,10 +5091,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -5127,10 +5128,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -5164,10 +5165,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -5197,10 +5198,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -5245,10 +5246,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -5282,10 +5283,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -5317,10 +5318,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -5352,10 +5353,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -5391,10 +5392,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -5428,10 +5429,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -5463,10 +5464,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -5498,10 +5499,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -5533,10 +5534,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -5562,10 +5563,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -5600,10 +5601,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -5641,10 +5642,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -5684,10 +5685,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -5722,10 +5723,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -5754,10 +5755,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -5805,10 +5806,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -5843,10 +5844,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -5880,10 +5881,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -5915,10 +5916,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -5950,10 +5951,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -5979,10 +5980,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -6014,10 +6015,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -6069,10 +6070,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -6104,10 +6105,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -6139,10 +6140,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -6168,10 +6169,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -6203,10 +6204,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -6242,10 +6243,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -6279,10 +6280,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -6316,10 +6317,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -6355,10 +6356,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -6388,10 +6389,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -6421,10 +6422,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -6454,10 +6455,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -6491,10 +6492,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -6518,10 +6519,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -6555,10 +6556,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -6582,10 +6583,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -6621,10 +6622,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -6658,10 +6659,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -6693,10 +6694,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -6730,10 +6731,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -6766,10 +6767,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -6808,10 +6809,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -6858,10 +6859,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -6904,10 +6905,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -6936,10 +6937,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -6972,10 +6973,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -7019,10 +7020,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -7049,10 +7050,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -7082,10 +7083,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -7118,10 +7119,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -7151,10 +7152,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -7188,10 +7189,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -7228,10 +7229,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -7264,10 +7265,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -7294,10 +7295,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -7331,10 +7332,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -7370,10 +7371,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -7405,10 +7406,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -7432,10 +7433,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -7476,10 +7477,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -7518,10 +7519,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -7556,10 +7557,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -7581,10 +7582,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -7611,10 +7612,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -7644,10 +7645,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -7678,10 +7679,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -7722,10 +7723,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -7751,10 +7752,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -7777,10 +7778,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -7805,10 +7806,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -7838,10 +7839,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -7868,10 +7869,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -7903,10 +7904,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -7938,10 +7939,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -7971,10 +7972,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -8000,10 +8001,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -8033,10 +8034,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -8066,10 +8067,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -8099,10 +8100,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -8132,10 +8133,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -8165,10 +8166,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -8211,10 +8212,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -8244,10 +8245,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -8280,10 +8281,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -8312,10 +8313,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -8337,10 +8338,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -8370,10 +8371,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -8418,10 +8419,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -8453,10 +8454,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -8476,10 +8477,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -8509,10 +8510,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -8539,10 +8540,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -8576,10 +8577,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -8609,10 +8610,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -8638,10 +8639,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -8678,10 +8679,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -8729,10 +8730,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -8771,10 +8772,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -8805,10 +8806,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -8853,10 +8854,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -8889,10 +8890,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -8933,10 +8934,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -8974,10 +8975,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -9020,10 +9021,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -9066,10 +9067,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -9109,10 +9110,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );
@@ -9157,10 +9158,10 @@ class DefaultApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<ErrorResponse>(
+      throw ApiException<ErrorResponse>.withParsedBody(
         response.statusCode,
         response.body,
-        body: ErrorResponse.fromJson(
+        () => ErrorResponse.fromJson(
           jsonDecode(response.body) as Map<String, dynamic>,
         ),
       );

@@ -2520,10 +2520,10 @@ void main() {
         '        );\n'
         '\n'
         '        if (response.statusCode >= HttpStatus.badRequest) {\n'
-        '            throw ApiException<GetWidgetsDefaultResponse>(\n'
+        '            throw ApiException<GetWidgetsDefaultResponse>.withParsedBody(\n'
         '                response.statusCode,\n'
         '                response.body,\n'
-        '                body: GetWidgetsDefaultResponse.fromJson(jsonDecode(response.body) as Map<String, dynamic>),\n'
+        '                () => GetWidgetsDefaultResponse.fromJson(jsonDecode(response.body) as Map<String, dynamic>),\n'
         '            );\n'
         '        }\n'
         '    }\n'
@@ -2557,8 +2557,11 @@ void main() {
         operationJson: json,
         serverUrl: Uri.parse('https://example.com'),
       );
-      expect(result, contains('throw ApiException<GetWidgets4XXResponse>('));
-      expect(result, contains('body: GetWidgets4XXResponse.fromJson'));
+      expect(
+        result,
+        contains('throw ApiException<GetWidgets4XXResponse>.withParsedBody('),
+      );
+      expect(result, contains('() => GetWidgets4XXResponse.fromJson'));
     });
 
     test(

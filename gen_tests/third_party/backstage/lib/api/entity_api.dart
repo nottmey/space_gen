@@ -7,6 +7,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+
 import 'package:backstage/api_client.dart';
 import 'package:backstage/api_exception.dart';
 import 'package:backstage/messages/entities_batch_response.dart';
@@ -41,10 +42,10 @@ class EntityApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<Error>(
+      throw ApiException<Error>.withParsedBody(
         response.statusCode,
         response.body,
-        body: Error.fromJson(jsonDecode(response.body) as Map<String, dynamic>),
+        () => Error.fromJson(jsonDecode(response.body) as Map<String, dynamic>),
       );
     }
   }
@@ -107,10 +108,10 @@ class EntityApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<Error>(
+      throw ApiException<Error>.withParsedBody(
         response.statusCode,
         response.body,
-        body: Error.fromJson(jsonDecode(response.body) as Map<String, dynamic>),
+        () => Error.fromJson(jsonDecode(response.body) as Map<String, dynamic>),
       );
     }
 
@@ -138,10 +139,10 @@ class EntityApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<Error>(
+      throw ApiException<Error>.withParsedBody(
         response.statusCode,
         response.body,
-        body: Error.fromJson(jsonDecode(response.body) as Map<String, dynamic>),
+        () => Error.fromJson(jsonDecode(response.body) as Map<String, dynamic>),
       );
     }
 
@@ -167,10 +168,10 @@ class EntityApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<Error>(
+      throw ApiException<Error>.withParsedBody(
         response.statusCode,
         response.body,
-        body: Error.fromJson(jsonDecode(response.body) as Map<String, dynamic>),
+        () => Error.fromJson(jsonDecode(response.body) as Map<String, dynamic>),
       );
     }
   }
@@ -194,10 +195,10 @@ class EntityApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<Error>(
+      throw ApiException<Error>.withParsedBody(
         response.statusCode,
         response.body,
-        body: Error.fromJson(jsonDecode(response.body) as Map<String, dynamic>),
+        () => Error.fromJson(jsonDecode(response.body) as Map<String, dynamic>),
       );
     }
 
@@ -227,10 +228,10 @@ class EntityApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<Error>(
+      throw ApiException<Error>.withParsedBody(
         response.statusCode,
         response.body,
-        body: Error.fromJson(jsonDecode(response.body) as Map<String, dynamic>),
+        () => Error.fromJson(jsonDecode(response.body) as Map<String, dynamic>),
       );
     }
 
@@ -272,10 +273,10 @@ class EntityApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<Error>(
+      throw ApiException<Error>.withParsedBody(
         response.statusCode,
         response.body,
-        body: Error.fromJson(jsonDecode(response.body) as Map<String, dynamic>),
+        () => Error.fromJson(jsonDecode(response.body) as Map<String, dynamic>),
       );
     }
 
@@ -366,10 +367,10 @@ class EntityApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<Error>(
+      throw ApiException<Error>.withParsedBody(
         response.statusCode,
         response.body,
-        body: Error.fromJson(jsonDecode(response.body) as Map<String, dynamic>),
+        () => Error.fromJson(jsonDecode(response.body) as Map<String, dynamic>),
       );
     }
 
@@ -397,10 +398,10 @@ class EntityApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<Error>(
+      throw ApiException<Error>.withParsedBody(
         response.statusCode,
         response.body,
-        body: Error.fromJson(jsonDecode(response.body) as Map<String, dynamic>),
+        () => Error.fromJson(jsonDecode(response.body) as Map<String, dynamic>),
       );
     }
 
@@ -453,10 +454,10 @@ class EntityApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<Error>(
+      throw ApiException<Error>.withParsedBody(
         response.statusCode,
         response.body,
-        body: Error.fromJson(jsonDecode(response.body) as Map<String, dynamic>),
+        () => Error.fromJson(jsonDecode(response.body) as Map<String, dynamic>),
       );
     }
 
@@ -484,10 +485,10 @@ class EntityApi {
     );
 
     if (response.statusCode >= HttpStatus.badRequest) {
-      throw ApiException<Error>(
+      throw ApiException<Error>.withParsedBody(
         response.statusCode,
         response.body,
-        body: Error.fromJson(jsonDecode(response.body) as Map<String, dynamic>),
+        () => Error.fromJson(jsonDecode(response.body) as Map<String, dynamic>),
       );
     }
 
