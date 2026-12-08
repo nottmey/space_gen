@@ -7,7 +7,6 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
-
 import 'package:train_travel/api_client.dart';
 import 'package:train_travel/api_exception.dart';
 import 'package:train_travel/messages/get_trips200_response.dart';
@@ -48,7 +47,7 @@ class TripsApi {
         if (limit != null) 'limit': [limit.toString()],
         'origin': [origin],
         'destination': [destination],
-        'date': [date.toIso8601String()],
+        'date': [date.toUtc().toIso8601String()],
         if (bicycles != null) 'bicycles': [bicycles.toString()],
         if (dogs != null) 'dogs': [dogs.toString()],
       },

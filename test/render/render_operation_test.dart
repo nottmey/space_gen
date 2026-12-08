@@ -334,6 +334,48 @@ void main() {
       expect(result, isNot(contains('body:')));
     });
 
+    test('multipart locals yield to parameters', () {
+      final operation = {
+        'operationId': 'uploadFile',
+        'parameters': [
+          for (final name in ['multipart_fields', 'multipart_files'])
+            {
+              'name': name,
+              'in': 'query',
+              'schema': {'type': 'string'},
+            },
+        ],
+        'requestBody': {
+          'content': {
+            'multipart/form-data': {
+              'schema': {
+                'type': 'object',
+                'properties': {
+                  'note': {'type': 'string'},
+                  'file': {'type': 'string', 'format': 'binary'},
+                },
+              },
+            },
+          },
+        },
+        'responses': {
+          '200': {'description': 'OK'},
+        },
+      };
+      final result = renderTestOperation(
+        path: '/upload',
+        operationJson: operation,
+        serverUrl: Uri.parse('https://example.com'),
+      );
+      expect(result, contains('String? multipartFields,'));
+      expect(result, contains('String? multipartFiles,'));
+      expect(result, contains('final multipartFields2 = <String, String>{};'));
+      expect(result, contains("multipartFields2['note'] = v;"));
+      expect(result, contains('multipartFiles2.add('));
+      expect(result, contains('fields: multipartFields2,'));
+      expect(result, contains('files: multipartFiles2,'));
+    });
+
     test('multipart/form-data with scalar + binary + optional field', () {
       final operation = {
         'tags': ['files'],
@@ -1941,6 +1983,145 @@ void main() {
       );
     });
 
+    test('method-body locals yield to parameters', () {
+      // The method body declares `response` and reads the `client` field.
+      // Parameters keep their spec names; the local takes the next free
+      // suffix (`response2` is a parameter too, so `response3`) and the
+      // field is reached through `this.client`.
+      final json = {
+        'summary': 'Get user',
+        'parameters': [
+          for (final name in ['response', 'response2', 'client'])
+            {
+              'name': name,
+              'in': 'query',
+              'schema': {'type': 'string'},
+            },
+        ],
+        'responses': {
+          'default': {
+            'description': 'Error',
+            'content': {
+              'application/json': {
+                'schema': {'type': 'string'},
+              },
+            },
+          },
+          '200': {
+            'description': 'OK',
+            'content': {
+              'application/json': {
+                'schema': {'type': 'string'},
+              },
+            },
+          },
+        },
+      };
+      final result = renderTestOperation(
+        path: '/users',
+        operationJson: json,
+        serverUrl: Uri.parse('https://api.spacetraders.io/v2'),
+      );
+      for (final name in ['response', 'response2', 'client']) {
+        expect(result, contains('String? $name,'));
+      }
+      expect(result, contains("if (response != null) 'response': [response],"));
+      expect(
+        result,
+        contains('final response3 = await this.client.invokeApi('),
+      );
+      expect(result, contains('jsonDecode(response3.body)'));
+      expect(result, contains('response3.statusCode'));
+      expect(
+        result,
+        contains(
+          'throw ApiException<String>.withParsedBody(\n'
+          '                response3.statusCode,\n'
+          '                response3.body,\n'
+          '                () => jsonDecode(response3.body) as String,',
+        ),
+      );
+      expect(result, isNot(contains(' response.')));
+    });
+
+    test('inline enum is named after the operation and parameter', () {
+      final json = {
+        'summary': 'Get user',
+        'parameters': [
+          {
+            'name': 'sort',
+            'in': 'query',
+            'schema': {
+              'type': 'string',
+              'enum': ['name', 'date'],
+            },
+          },
+        ],
+        'responses': {
+          '200': {'description': 'OK'},
+        },
+      };
+      final result = renderTestOperation(
+        path: '/users',
+        operationJson: json,
+        serverUrl: Uri.parse('https://api.spacetraders.io/v2'),
+      );
+      expect(result, contains('{ UsersSort? sort, }'));
+    });
+
+    test('a bracketed parameter name still makes an identifier', () {
+      final json = {
+        'summary': 'Get user',
+        'parameters': [
+          {
+            'name': 'filter[status]',
+            'in': 'query',
+            'schema': {
+              'type': 'string',
+              'enum': ['open', 'closed'],
+            },
+          },
+        ],
+        'responses': {
+          '200': {'description': 'OK'},
+        },
+      };
+      final result = renderTestOperation(
+        path: '/users',
+        operationJson: json,
+        serverUrl: Uri.parse('https://api.spacetraders.io/v2'),
+      );
+      expect(result, contains('UsersFilterStatus?'));
+    });
+
+    test('a name shared across locations falls back to position', () {
+      // OpenAPI keys parameters by name and location, so `sort` can be
+      // both a query parameter and a header; naming both `UsersSort`
+      // would collide.
+      Map<String, dynamic> sortIn(String location) => {
+        'name': 'sort',
+        'in': location,
+        'schema': {
+          'type': 'string',
+          'enum': ['name', 'date'],
+        },
+      };
+      final json = {
+        'summary': 'Get user',
+        'parameters': [sortIn('query'), sortIn('header')],
+        'responses': {
+          '200': {'description': 'OK'},
+        },
+      };
+      final result = renderTestOperation(
+        path: '/users',
+        operationJson: json,
+        serverUrl: Uri.parse('https://api.spacetraders.io/v2'),
+      );
+      expect(result, contains('UsersParameter0'));
+      expect(result, contains('UsersParameter1'));
+    });
+
     group('multiple types', () {
       test('string or number', () {
         final json = {
@@ -1964,7 +2145,7 @@ void main() {
           operationJson: json,
           serverUrl: Uri.parse('https://api.spacetraders.io/v2'),
         );
-        // TODO(eseidel): Use dynamic instead of UsersParameter0.
+        // TODO(eseidel): Use dynamic instead of UsersFoo.
         expect(
           result,
           '/// Test API\n'
@@ -1975,7 +2156,7 @@ void main() {
           '\n'
           '    /// Get user\n'
           '    Future<void> users(\n'
-          '        { UsersParameter0? foo, }\n'
+          '        { UsersFoo? foo, }\n'
           '    ) async {\n'
           '        final response = await client.invokeApi(\n'
           '            method: Method.post,\n'
@@ -2028,8 +2209,8 @@ void main() {
           result,
           contains(
             "if (cwes != null) 'cwes': switch (cwes) { "
-            'UsersParameter0String(:final value) => [value], '
-            'UsersParameter0List(:final value) => value, }',
+            'UsersCwesString(:final value) => [value], '
+            'UsersCwesList(:final value) => value, }',
           ),
         );
       });

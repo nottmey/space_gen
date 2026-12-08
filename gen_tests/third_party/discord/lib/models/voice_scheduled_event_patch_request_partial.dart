@@ -1,5 +1,4 @@
 import 'dart:typed_data';
-
 import 'package:discord/api_exception.dart';
 import 'package:discord/model_helpers.dart';
 import 'package:discord/models/entity_metadata_voice.dart';
@@ -92,8 +91,8 @@ class VoiceScheduledEventPatchRequestPartial {
       'name': ?name,
       'description': description,
       'image': maybeBase64Encode(image),
-      'scheduled_start_time': ?scheduledStartTime?.toIso8601String(),
-      'scheduled_end_time': scheduledEndTime?.toIso8601String(),
+      'scheduled_start_time': ?scheduledStartTime?.toUtc().toIso8601String(),
+      'scheduled_end_time': scheduledEndTime?.toUtc().toIso8601String(),
       'entity_type': entityType?.toJson(),
       'privacy_level': ?privacyLevel?.toJson(),
       'channel_id': channelId?.toJson(),

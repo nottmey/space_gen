@@ -333,6 +333,10 @@ ResolvedSchema _resolveSchemaFully(
       ),
       requiredProperties: schema.requiredProperties,
       constProperties: schema.constProperties,
+      propertyDescriptions: {
+        for (final MapEntry(:key, :value) in schema.properties.entries)
+          if (value.description case final description?) key: description,
+      },
     );
   }
   if (schema is SchemaStringEnum) {
@@ -1007,9 +1011,13 @@ bool shouldCreateNewType(Schema schema) {
 
 /// Collects all snake names from the parse tree to detect collisions
 class _NameCollector extends Visitor {
-  _NameCollector(this._nameToPointers);
+  _NameCollector(this._nameToPointers, this._synthesized);
 
   final Map<String, List<JsonPointer>> _nameToPointers;
+
+  /// Inline schemas, whose names the parser synthesized from their
+  /// parent and property rather than taking from the spec.
+  final Set<JsonPointer> _synthesized;
 
   @override
   void visitSchema(Schema schema) {
@@ -1018,19 +1026,13 @@ class _NameCollector extends Visitor {
       return;
     }
     _nameToPointers.putIfAbsent(schema.snakeName, () => []).add(schema.pointer);
+    if (!isTopLevelComponent(schema.pointer)) _synthesized.add(schema.pointer);
   }
 
   @override
   void visitOperation(Operation op) {
     _nameToPointers.putIfAbsent(op.snakeName, () => []).add(op.pointer);
   }
-}
-
-Map<String, List<JsonPointer>> _collectNames(OpenApi spec) {
-  final nameToPointers = <String, List<JsonPointer>>{};
-  final collector = _NameCollector(nameToPointers);
-  SpecWalker(collector).walkRoot(spec);
-  return nameToPointers;
 }
 
 // TODO(eseidel): Provide a set of all used names so it can avoid colliding
@@ -1047,19 +1049,111 @@ List<String> defaultGenerateUniqueNames(
   return newNames;
 }
 
+/// Whether [pointer] is inside an inline parameter schema under `paths`
+/// (`/paths/~1users/get/parameters/0/schema/...`). Those are named after the
+/// parameter, so they yield a contested name to the component schema or
+/// request body that would otherwise have had it.
+bool _isUnderPathParameter(JsonPointer pointer) {
+  final parts = pointer.parts;
+  if (parts.isEmpty || parts.first != 'paths') return false;
+  for (var i = 0; i + 1 < parts.length; i++) {
+    if (parts[i] == 'parameters' && int.tryParse(parts[i + 1]) != null) {
+      return true;
+    }
+  }
+  return false;
+}
+
+/// Collects the local component each `$ref` points at, as a
+/// `components/<kind>/<name>` pointer.
+class _RefTargetCollector extends Visitor {
+  final List<JsonPointer> targets = [];
+
+  @override
+  void visitRefOr<T extends Parseable>(RefOr<T> refOr) {
+    final uri = refOr.ref?.uri;
+    // External refs are loaded as their own documents, which this walk
+    // never visits.
+    if (uri == null || uri.path.isNotEmpty) return;
+    final parts = Uri.decodeComponent(uri.fragment).split('/');
+    // `#/components/<kind>/<name>` splits to ['', 'components', ...].
+    if (parts.length < 4 || parts[1] != 'components') return;
+    final name = parts[3].replaceAll('~1', '/').replaceAll('~0', '~');
+    targets.add(JsonPointer.fromParts([parts[1], parts[2], name]));
+  }
+}
+
+/// The components (`components/<kind>/<name>` pointers) an operation
+/// reaches through `$ref`s, directly or through other components. Only
+/// these render; the rest of `components` is dead to the generator.
+Set<JsonPointer> _reachableComponents(OpenApi spec) {
+  final components = spec.components;
+  RefOr<Parseable>? lookup(JsonPointer component) {
+    final name = component.parts[2];
+    return switch (component.parts[1]) {
+      'schemas' => components.schemas[name],
+      'parameters' => components.parameters[name],
+      'requestBodies' => components.requestBodies[name],
+      'responses' => components.responses[name],
+      'headers' => components.headers[name],
+      _ => null,
+    };
+  }
+
+  final collector = _RefTargetCollector();
+  final walker = SpecWalker(collector);
+  for (final path in spec.paths.paths.values) {
+    walker.walkPathItem(path);
+  }
+  final reached = <JsonPointer>{};
+  while (collector.targets.isNotEmpty) {
+    final target = collector.targets.removeLast();
+    if (!reached.add(target)) continue;
+    final component = lookup(target);
+    if (component != null) walker.walkRefOr(component);
+  }
+  return reached;
+}
+
+/// Gives each colliding snake name's first claimant the bare name and
+/// suffixes the rest. Claimants are in walk order within four tiers:
+///
+/// 1. Names the spec gives: component schemas and operations.
+/// 2. Inline schemas, whose names were synthesized from their parent
+///    and property: an `EnterpriseBilling.plan` that synthesizes
+///    `enterprise_billing_plan` yields it to the component of that name.
+/// 3. Inline parameter schemas (see [_isUnderPathParameter]).
+/// 4. Anything inside a component no operation reaches, which renders
+///    nothing and so shouldn't push a rendered type to a suffix.
 Map<JsonPointer, String> _resolveCollisions(
   Map<String, List<JsonPointer>> nameToPointers, {
+  required Set<JsonPointer> synthesized,
+  required Set<JsonPointer> reachable,
   List<String> Function(String name, List<JsonPointer> pointers)
       generateUniqueNames =
       defaultGenerateUniqueNames,
 }) {
+  int tier(JsonPointer pointer) {
+    final parts = pointer.parts;
+    if (parts.length >= 3 &&
+        parts.first == 'components' &&
+        !reachable.contains(JsonPointer.fromParts(parts.sublist(0, 3)))) {
+      return 3;
+    }
+    if (_isUnderPathParameter(pointer)) return 2;
+    return synthesized.contains(pointer) ? 1 : 0;
+  }
+
   final changedNames = <JsonPointer, String>{};
   for (final entry in nameToPointers.entries) {
     final name = entry.key;
-    final pointers = entry.value;
-    if (pointers.length < 2) {
+    if (entry.value.length < 2) {
       continue;
     }
+    final tiers = entry.value.groupListsBy(tier);
+    final pointers = [
+      for (var t = 0; t <= 3; t++) ...?tiers[t],
+    ];
     final newNames = generateUniqueNames(name, pointers);
     for (final (index, pointer) in pointers.indexed) {
       logger.detail('Collision: $name -> ${newNames[index]} @ $pointer');
@@ -1070,8 +1164,14 @@ Map<JsonPointer, String> _resolveCollisions(
 }
 
 Map<JsonPointer, String> resolveNameCollisions(OpenApi spec) {
-  final nameToPointers = _collectNames(spec);
-  return _resolveCollisions(nameToPointers);
+  final nameToPointers = <String, List<JsonPointer>>{};
+  final synthesized = <JsonPointer>{};
+  SpecWalker(_NameCollector(nameToPointers, synthesized)).walkRoot(spec);
+  return _resolveCollisions(
+    nameToPointers,
+    synthesized: synthesized,
+    reachable: _reachableComponents(spec),
+  );
 }
 
 ResolvedSpec resolveSpec(
@@ -1696,6 +1796,7 @@ class ResolvedObject extends ResolvedSchema {
     required this.additionalProperties,
     required this.requiredProperties,
     required this.constProperties,
+    required this.propertyDescriptions,
   }) : super(createsNewType: true);
 
   /// The properties of the resolved schema.
@@ -1715,6 +1816,12 @@ class ResolvedObject extends ResolvedSchema {
   /// the plain `E` ref. See [SchemaObject.constProperties].
   final Map<String, Object> constProperties;
 
+  /// Descriptions written alongside a property's `$ref`, keyed by property
+  /// name. They describe the field, so they replace the target's own
+  /// description in the field's doc comment. Kept here rather than on the
+  /// property's schema, which is the shared target and renders its own type.
+  final Map<String, String> propertyDescriptions;
+
   @override
   ResolvedObject copyWith({CommonProperties? common}) {
     return ResolvedObject(
@@ -1723,6 +1830,7 @@ class ResolvedObject extends ResolvedSchema {
       additionalProperties: additionalProperties,
       requiredProperties: requiredProperties,
       constProperties: constProperties,
+      propertyDescriptions: propertyDescriptions,
     );
   }
 
@@ -1733,6 +1841,7 @@ class ResolvedObject extends ResolvedSchema {
     additionalProperties,
     requiredProperties,
     constProperties,
+    propertyDescriptions,
   ];
 }
 

@@ -1082,6 +1082,91 @@ void main() {
       },
     );
 
+    test('no round-trip test for a model with any binary field', () async {
+      // Its toJson throws (binary field present), so a round-trip test
+      // would fail whether or not the binary property is required.
+      final fs = MemoryFileSystem.test();
+      final spec = {
+        'openapi': '3.1.0',
+        'info': {'title': 'Upload', 'version': '1.0.0'},
+        'servers': [
+          {'url': 'https://example.com'},
+        ],
+        'paths': {
+          '/upload': {
+            'post': {
+              'operationId': 'upload',
+              'requestBody': {
+                'content': {
+                  'multipart/form-data': {
+                    'schema': {
+                      'type': 'object',
+                      'properties': {
+                        'note': {'type': 'string'},
+                        'file': {'type': 'string', 'format': 'binary'},
+                      },
+                    },
+                  },
+                },
+              },
+              // A JSON-only model alongside, which does get a test.
+              'responses': {
+                '200': {
+                  'description': 'OK',
+                  'content': {
+                    'application/json': {
+                      'schema': {
+                        'type': 'object',
+                        'required': ['id'],
+                        'properties': {
+                          'id': {'type': 'string'},
+                        },
+                      },
+                    },
+                  },
+                },
+              },
+            },
+          },
+          '/attachments': {
+            'post': {
+              'operationId': 'attach',
+              'requestBody': {
+                'content': {
+                  'multipart/form-data': {
+                    'schema': {
+                      'type': 'object',
+                      'properties': {
+                        'note': {'type': 'string'},
+                      },
+                      'additionalProperties': {
+                        'type': 'string',
+                        'format': 'binary',
+                      },
+                    },
+                  },
+                },
+              },
+              'responses': {
+                '200': {'description': 'OK'},
+              },
+            },
+          },
+        },
+      };
+      final out = fs.directory('out');
+      await renderToDirectory(spec: spec, outDir: out);
+      final tests = out
+          .listSync(recursive: true)
+          .whereType<File>()
+          .map((f) => f.basename);
+      expect(tests, isNot(contains('upload_request_test.dart')));
+      expect(tests, contains('upload_request.dart'));
+      expect(tests, isNot(contains('attach_request_test.dart')));
+      expect(tests, contains('attach_request.dart'));
+      expect(tests, contains('upload200_response_test.dart'));
+    });
+
     test(
       'api.dart barrel re-exports third-party packages used by models',
       () async {
@@ -2765,6 +2850,218 @@ void main() {
         ]),
       );
     });
+    test('a parameter-named type yields its name on collision', () async {
+      // The `status` parameter on `users` wants `UsersStatus`, which the
+      // component schema `users-status` already has. The component keeps it.
+      final spec = {
+        'openapi': '3.1.0',
+        'info': {'title': 'Space Traders API', 'version': '1.0.0'},
+        'servers': [
+          {'url': 'https://api.spacetraders.io/v2'},
+        ],
+        'paths': {
+          '/users': {
+            'get': {
+              'parameters': [
+                {
+                  'name': 'status',
+                  'in': 'query',
+                  'schema': {
+                    'type': 'string',
+                    'enum': ['active', 'banned'],
+                  },
+                },
+              ],
+              'responses': {
+                '200': {
+                  'description': 'OK',
+                  'content': {
+                    'application/json': {
+                      'schema': {
+                        r'$ref': '#/components/schemas/users-status',
+                      },
+                    },
+                  },
+                },
+              },
+            },
+          },
+        },
+        'components': {
+          'schemas': {
+            'users-status': {
+              'type': 'object',
+              'properties': {
+                'count': {'type': 'integer'},
+              },
+            },
+          },
+        },
+      };
+      final fs = MemoryFileSystem.test();
+      final out = fs.directory('spacetraders');
+
+      await renderToDirectory(spec: spec, outDir: out);
+      final files = out
+          .listSync(recursive: true)
+          .whereType<File>()
+          .where((f) => f.path.contains('/lib/'));
+      String contentOf(String name) =>
+          files.firstWhere((f) => f.basename == name).readAsStringSync();
+      expect(contentOf('users_status.dart'), contains('class UsersStatus '));
+      expect(contentOf('users_status_1.dart'), contains('enum UsersStatus1 '));
+    });
+
+    test('a component keeps its name over a colliding inline schema', () async {
+      // `Billing.plan` synthesizes `billing_plan`, the same name as the
+      // `BillingPlan` component it refers to. The nullable oneOf collapses
+      // to `BillingPlan?`, so if it took the bare name the component would
+      // render as `BillingPlan1` with no `BillingPlan` anywhere.
+      final spec = {
+        'openapi': '3.1.0',
+        'info': {'title': 'Billing', 'version': '1.0.0'},
+        'paths': {
+          '/billing': {
+            'get': {
+              'operationId': 'getBilling',
+              'responses': {
+                '200': {
+                  'description': 'OK',
+                  'content': {
+                    'application/json': {
+                      'schema': {r'$ref': '#/components/schemas/Billing'},
+                    },
+                  },
+                },
+              },
+            },
+          },
+        },
+        'components': {
+          'schemas': {
+            'Billing': {
+              'type': 'object',
+              'properties': {
+                'plan': {
+                  'oneOf': [
+                    {r'$ref': '#/components/schemas/BillingPlan'},
+                    {'type': 'null'},
+                  ],
+                },
+              },
+            },
+            'BillingPlan': {
+              'type': 'object',
+              'properties': {
+                'name': {'type': 'string'},
+              },
+            },
+          },
+        },
+      };
+      final fs = MemoryFileSystem.test();
+      final out = fs.directory('billing');
+
+      await renderToDirectory(spec: spec, outDir: out);
+      expect(
+        out,
+        hasGeneratedSchemaFiles(['billing.dart', 'billing_plan.dart']),
+      );
+      final billing = out.childFile('lib/models/billing.dart');
+      expect(billing.readAsStringSync(), contains('final BillingPlan? plan;'));
+    });
+
+    group('inline schema vs component of the same name', () {
+      // `Billing.plan` is an inline object that renders its own class,
+      // synthesized as `billing_plan`, colliding with `BillingPlan`.
+      Map<String, dynamic> specWith({required bool referenceComponent}) => {
+        'openapi': '3.1.0',
+        'info': {'title': 'Billing', 'version': '1.0.0'},
+        'paths': {
+          '/billing': {
+            'get': {
+              'operationId': 'getBilling',
+              'responses': {
+                '200': {
+                  'description': 'OK',
+                  'content': {
+                    'application/json': {
+                      'schema': {
+                        'type': 'object',
+                        'properties': {
+                          'billing': {r'$ref': '#/components/schemas/Billing'},
+                          if (referenceComponent)
+                            'other': {
+                              r'$ref': '#/components/schemas/BillingPlan',
+                            },
+                        },
+                      },
+                    },
+                  },
+                },
+              },
+            },
+          },
+        },
+        'components': {
+          'schemas': {
+            'Billing': {
+              'type': 'object',
+              'properties': {
+                'plan': {
+                  'type': 'object',
+                  'properties': {
+                    'tier': {'type': 'string'},
+                  },
+                },
+              },
+            },
+            'BillingPlan': {
+              'type': 'object',
+              'properties': {
+                'name': {'type': 'string'},
+              },
+            },
+          },
+        },
+      };
+
+      test('a referenced component keeps the name', () async {
+        final out = MemoryFileSystem.test().directory('billing');
+        await renderToDirectory(
+          spec: specWith(referenceComponent: true),
+          outDir: out,
+        );
+        final billing = out.childFile('lib/models/billing.dart');
+        expect(
+          billing.readAsStringSync(),
+          contains('final BillingPlan1? plan;'),
+        );
+        final plan = out.childFile('lib/models/billing_plan.dart');
+        expect(plan.readAsStringSync(), contains("json['name']"));
+      });
+
+      test(
+        'an unreferenced component, which renders nothing, yields it',
+        () async {
+          final out = MemoryFileSystem.test().directory('billing');
+          await renderToDirectory(
+            spec: specWith(referenceComponent: false),
+            outDir: out,
+          );
+          final billing = out.childFile('lib/models/billing.dart');
+          expect(
+            billing.readAsStringSync(),
+            contains('final BillingPlan? plan;'),
+          );
+          expect(
+            out.childFile('lib/models/billing_plan_1.dart').existsSync(),
+            isFalse,
+          );
+        },
+      );
+    });
+
     test('non-rendered types do not count as collisions', () async {
       final spec = {
         'openapi': '3.1.0',
@@ -3533,6 +3830,7 @@ export 'package:aaa_petstore/auth.dart';
         ),
       );
       final schema = RenderObject(
+        propertyDescriptions: const {},
         common: CommonProperties.test(
           snakeName: 'foo',
           pointer: JsonPointer.parse('#/foo'),
@@ -3592,6 +3890,7 @@ export 'package:aaa_petstore/auth.dart';
       // Deep-typed field. Outer's file references Nested but never Deep
       // (that lives in Nested's own file), so only Nested is imported.
       final deep = RenderObject(
+        propertyDescriptions: const {},
         common: CommonProperties.test(
           snakeName: 'deep',
           pointer: JsonPointer.parse('#/components/schemas/deep'),
@@ -3601,6 +3900,7 @@ export 'package:aaa_petstore/auth.dart';
         properties: const {},
       );
       final nested = RenderObject(
+        propertyDescriptions: const {},
         common: CommonProperties.test(
           snakeName: 'nested',
           pointer: JsonPointer.parse('#/components/schemas/nested'),
@@ -3610,6 +3910,7 @@ export 'package:aaa_petstore/auth.dart';
         properties: {'deep': deep},
       );
       final outer = RenderObject(
+        propertyDescriptions: const {},
         common: CommonProperties.test(
           snakeName: 'outer',
           pointer: JsonPointer.parse('#/components/schemas/outer'),

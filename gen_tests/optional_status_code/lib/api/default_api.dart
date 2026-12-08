@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
-
 import 'package:optional_status_code/api_client.dart';
 import 'package:optional_status_code/api_exception.dart';
 import 'package:optional_status_code/model/item.dart';

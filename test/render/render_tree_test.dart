@@ -436,6 +436,7 @@ void main() {
   group('equalsIgnoringName', () {
     test('RenderObject', () {
       const a = RenderObject(
+        propertyDescriptions: {},
         common: CommonProperties.test(
           snakeName: 'a',
           pointer: JsonPointer.empty(),
@@ -446,6 +447,7 @@ void main() {
       expect(a.equalsIgnoringName(a), isTrue);
 
       const b = RenderObject(
+        propertyDescriptions: {},
         common: CommonProperties.test(
           snakeName: 'b',
           pointer: JsonPointer.empty(),
@@ -456,6 +458,7 @@ void main() {
       expect(a.equalsIgnoringName(b), isTrue);
 
       const c = RenderObject(
+        propertyDescriptions: {},
         common: CommonProperties.test(
           snakeName: 'a',
           pointer: JsonPointer.empty(),
@@ -474,6 +477,7 @@ void main() {
       expect(a.equalsIgnoringName(c), isFalse);
 
       const d = RenderObject(
+        propertyDescriptions: {},
         common: CommonProperties.test(
           snakeName: 'a',
           pointer: JsonPointer.empty(),
@@ -494,6 +498,7 @@ void main() {
       expect(a.equalsIgnoringName(d), isFalse);
 
       const e = RenderObject(
+        propertyDescriptions: {},
         common: CommonProperties.test(
           snakeName: 'a',
           pointer: JsonPointer.empty(),
@@ -513,6 +518,7 @@ void main() {
       expect(a.equalsIgnoringName(e), isFalse);
 
       const f = RenderObject(
+        propertyDescriptions: {},
         common: CommonProperties.test(
           snakeName: 'a',
           pointer: JsonPointer.empty(),
@@ -524,6 +530,7 @@ void main() {
       expect(a.equalsIgnoringName(f), isFalse);
 
       const g = RenderObject(
+        propertyDescriptions: {},
         common: CommonProperties.test(
           snakeName: 'a',
           pointer: JsonPointer.empty(),
@@ -543,6 +550,7 @@ void main() {
       expect(e.equalsIgnoringName(g), isFalse);
 
       const h = RenderObject(
+        propertyDescriptions: {},
         common: CommonProperties.test(
           snakeName: 'a',
           pointer: JsonPointer.empty(),
@@ -957,6 +965,7 @@ void main() {
     test('basic', () {
       expect(
         const RenderObject(
+          propertyDescriptions: {},
           common: CommonProperties.test(
             snakeName: 'a',
             pointer: JsonPointer.empty(),
@@ -974,6 +983,7 @@ void main() {
     test('deprecated property adds no import', () {
       expect(
         const RenderObject(
+          propertyDescriptions: {},
           common: CommonProperties.test(
             snakeName: 'a',
             pointer: JsonPointer.empty(),
@@ -1131,6 +1141,7 @@ void main() {
       // the ref target still gets a file. (Which files *name* it — and
       // so import it — is `schemasNamedBy`, a separate question.)
       const nodeObject = RenderObject(
+        propertyDescriptions: {},
         common: CommonProperties.test(
           snakeName: 'node',
           pointer: JsonPointer.empty(),
@@ -1710,6 +1721,7 @@ void main() {
     );
 
     RenderObject objectWithStringDefault(String? defaultValue) => RenderObject(
+      propertyDescriptions: const {},
       common: common,
       assignedName: 'Foo',
       requiredProperties: const ['a'],
@@ -2260,7 +2272,18 @@ void main() {
               dartIsNullable: false,
             )
             .source,
-        'x.toIso8601String()',
+        'x.toUtc().toIso8601String()',
+      );
+      // Null-shorting carries the `?.` through the rest of the chain.
+      expect(
+        pod(PodType.dateTime)
+            .toJsonExpression(
+              const DartIdentifier('x'),
+              context,
+              dartIsNullable: true,
+            )
+            .source,
+        'x?.toUtc().toIso8601String()',
       );
       // email and uuid are Strings; no conversion, just pass dartName.
       expect(
@@ -2342,7 +2365,7 @@ void main() {
       expect(ctx['dartType'], 'DateTime');
       expect(ctx['jsonType'], 'String');
       expect(ctx['fromJsonBody'], 'DateTime.parse(json)');
-      expect(ctx['toJsonBody'], 'value.toIso8601String()');
+      expect(ctx['toJsonBody'], 'value.toUtc().toIso8601String()');
 
       final emailCtx = pod(
         PodType.email,
@@ -2454,6 +2477,7 @@ void main() {
 
     test('newtype RenderObject without assignedName throws on typeName', () {
       const schema = RenderObject(
+        propertyDescriptions: {},
         common: CommonProperties.test(
           snakeName: 'foo',
           pointer: JsonPointer.empty(),
@@ -2496,6 +2520,7 @@ void main() {
 
     test('newtype with assignedName returns it as typeName', () {
       const schema = RenderObject(
+        propertyDescriptions: {},
         common: CommonProperties.test(
           snakeName: 'foo',
           pointer: JsonPointer.empty(),

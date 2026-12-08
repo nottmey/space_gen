@@ -244,7 +244,7 @@ void _warnUnused(MapContext context) {
 RefOr<Parameter> parseParameterOrRef(MapContext json) {
   if (json.containsKey(r'$ref')) {
     final ref = json[r'$ref'] as String;
-    return RefOr<Parameter>.ref(ref, json.pointer);
+    return RefOr<Parameter>.ref(ref, json.pointer, description: null);
   }
   return RefOr<Parameter>.object(parseParameter(json), json.pointer);
 }
@@ -482,7 +482,7 @@ List<dynamic>? _parseExamplesMap(MapContext json) {
 RefOr<Header> parseHeaderOrRef(MapContext json) {
   if (json.containsKey(r'$ref')) {
     final ref = json[r'$ref'] as String;
-    return RefOr<Header>.ref(ref, json.pointer);
+    return RefOr<Header>.ref(ref, json.pointer, description: null);
   }
   return RefOr<Header>.object(parseHeader(json), json.pointer);
 }
@@ -513,7 +513,11 @@ SchemaDiscriminator? _parseDiscriminator(MapContext json) {
       final refString = raw.startsWith('#/') || raw.startsWith('/')
           ? raw
           : '#/components/schemas/$raw';
-      mapping[key] = SchemaRef.ref(refString, mappingJson.pointer.add(key));
+      mapping[key] = SchemaRef.ref(
+        refString,
+        mappingJson.pointer.add(key),
+        description: null,
+      );
     }
   }
   return SchemaDiscriminator(propertyName: propertyName, mapping: mapping);
@@ -1788,8 +1792,9 @@ SchemaRef? _maybeSchemaOrRef(MapContext? json) {
 SchemaRef parseSchemaOrRef(MapContext json) {
   if (json.containsKey(r'$ref')) {
     final ref = json[r'$ref'] as String;
+    final description = _optional<String>(json, 'description');
     _warnUnused(json);
-    return SchemaRef.ref(ref, json.pointer);
+    return SchemaRef.ref(ref, json.pointer, description: description);
   }
   return SchemaRef.object(parseSchema(json), json.pointer);
 }
@@ -1808,7 +1813,7 @@ RefOr<RequestBody> parseRequestBodyOrRef(MapContext json) {
   if (json.containsKey(r'$ref')) {
     final ref = json[r'$ref'] as String;
     _warnUnused(json);
-    return RefOr<RequestBody>.ref(ref, json.pointer);
+    return RefOr<RequestBody>.ref(ref, json.pointer, description: null);
   }
   final body = parseRequestBody(json);
   return RefOr<RequestBody>.object(body, json.pointer);
@@ -1838,6 +1843,38 @@ String _snakeNameForOperation(MapContext operationJson, String path) {
   return toSnakeCase(Uri.parse(path).pathSegments.last);
 }
 
+/// Snake names for an operation's parameters, by index, used to name types
+/// synthesized from inline parameter schemas (`sort` on `getOrganizationApps`
+/// becomes `GetOrganizationAppsSort`). A parameter whose name isn't unique in
+/// the list (OpenAPI keys parameters by name and location, so a `sort` query
+/// and a `sort` header can coexist) keeps its position, `parameter$index`.
+///
+/// Query parameter names can hold characters no identifier can, such as
+/// JSON:API's `filter[status]`; those become underscores, so that one names
+/// `GetOrganizationAppsFilterStatus`.
+List<String> _operationParameterSnakeNames(MapContext operationJson) {
+  final raw = operationJson.json['parameters'];
+  if (raw is! List) return const [];
+  final names = [
+    for (final p in raw)
+      if (p case {'name': final String name})
+        toSnakeCase(
+          name.replaceAll(RegExp(r'[^\w\s.-]+'), '_'),
+        ).replaceAll(RegExp(r'_+$'), '')
+      else
+        null,
+  ];
+  return [
+    for (final (i, name) in names.indexed)
+      if (name != null &&
+          name.isNotEmpty &&
+          names.where((n) => n == name).length == 1)
+        name
+      else
+        'parameter$i',
+  ];
+}
+
 Operation parseOperation(MapContext operationJson, String path) {
   _refNotExpected(operationJson);
   final snakeName = _snakeNameForOperation(operationJson, path);
@@ -1846,11 +1883,12 @@ Operation parseOperation(MapContext operationJson, String path) {
   final summary = _optional<String>(context, 'summary');
   final description = _optional<String>(context, 'description');
   final tags = _optionalList<String>(context, 'tags') ?? [];
+  final parameterNames = _operationParameterSnakeNames(context);
   final parameters = _mapOptionalList(
     context,
     'parameters',
     (child, index) =>
-        parseParameterOrRef(child.addSnakeName('parameter$index')),
+        parseParameterOrRef(child.addSnakeName(parameterNames[index])),
   );
   final requestBody = maybeRequestBodyOrRef(
     _optionalMap(context, 'requestBody')?.addSnakeName('request'),
@@ -1961,7 +1999,7 @@ RefOr<Response> parseResponseOrRef(MapContext json) {
   final ref = _optional<String>(json, r'$ref');
   if (ref != null) {
     _warnUnused(json);
-    return RefOr<Response>.ref(ref, json.pointer);
+    return RefOr<Response>.ref(ref, json.pointer, description: null);
   }
   return RefOr<Response>.object(_parseResponse(json), json.pointer);
 }

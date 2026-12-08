@@ -3,7 +3,6 @@
 // 80 cols as bare identifiers.
 // ignore_for_file: lines_longer_than_80_chars
 import 'dart:typed_data';
-
 import 'package:discord/api_exception.dart';
 import 'package:discord/model_helpers.dart';
 import 'package:discord/models/entity_metadata_external.dart';
@@ -120,8 +119,8 @@ final class ExternalScheduledEventCreateRequest
       'name': name,
       'description': description,
       'image': maybeBase64Encode(image),
-      'scheduled_start_time': scheduledStartTime.toIso8601String(),
-      'scheduled_end_time': scheduledEndTime?.toIso8601String(),
+      'scheduled_start_time': scheduledStartTime.toUtc().toIso8601String(),
+      'scheduled_end_time': scheduledEndTime?.toUtc().toIso8601String(),
       'privacy_level': privacyLevel.toJson(),
       'entity_type': entityType.toJson(),
       'channel_id': channelId?.toJson(),
@@ -228,8 +227,8 @@ final class StageScheduledEventCreateRequest
       'name': name,
       'description': description,
       'image': maybeBase64Encode(image),
-      'scheduled_start_time': scheduledStartTime.toIso8601String(),
-      'scheduled_end_time': scheduledEndTime?.toIso8601String(),
+      'scheduled_start_time': scheduledStartTime.toUtc().toIso8601String(),
+      'scheduled_end_time': scheduledEndTime?.toUtc().toIso8601String(),
       'privacy_level': privacyLevel.toJson(),
       'entity_type': entityType.toJson(),
       'channel_id': channelId?.toJson(),
@@ -336,8 +335,8 @@ final class VoiceScheduledEventCreateRequest
       'name': name,
       'description': description,
       'image': maybeBase64Encode(image),
-      'scheduled_start_time': scheduledStartTime.toIso8601String(),
-      'scheduled_end_time': scheduledEndTime?.toIso8601String(),
+      'scheduled_start_time': scheduledStartTime.toUtc().toIso8601String(),
+      'scheduled_end_time': scheduledEndTime?.toUtc().toIso8601String(),
       'privacy_level': privacyLevel.toJson(),
       'entity_type': entityType.toJson(),
       'channel_id': channelId?.toJson(),
